@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina — See Everything Differently</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --off-white: #f5f5f7;
+    --light-gray: #e8e8ed;
+    --mid-gray: #86868b;
+    --dark-gray: #1d1d1f;
+    --black: #000000;
+    --accent: #0066cc;
+    --accent-light: #2997ff;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --radius: 20px;
+    --transition: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--dark-gray);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    height: 52px;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    transition: background 0.4s var(--transition);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    color: var(--dark-gray);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--dark-gray);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  .nav-buy-btn {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white) !important;
+    background: var(--accent);
+    padding: 7px 18px;
+    border-radius: 980px;
+    opacity: 1 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-buy-btn:hover { background: var(--accent-light) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(0,102,204,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s var(--transition) 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(64px, 10vw, 128px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--dark-gray);
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s var(--transition) 0.4s forwards;
+  }
+
+  .hero-tagline {
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 300;
+    color: var(--mid-gray);
+    letter-spacing: 0.01em;
+    max-width: 560px;
+    line-height: 1.4;
+    margin-bottom: 52px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s var(--transition) 0.6s forwards;
+  }
+
+  .hero-cta-group {
+    display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s var(--transition) 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-size: 17px; font-weight: 400;
+    color: var(--white);
+    background: var(--accent);
+    padding: 14px 34px;
+    border-radius: 980px;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: background 0.25s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--accent-light); transform: scale(1.02); }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 17px; font-weight: 400;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: gap 0.2s;
+  }
+
+  .btn-secondary:hover { gap: 10px; }
+  .btn-secondary::after { content: '›'; font-size: 22px; line-height: 1; }
+
+  .hero-image-wrap {
+    width: 100%; max-width: 860px;
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+    animation: heroImg 1.2s var(--transition) 1s forwards;
+  }
+
+  .product-placeholder {
+    width: 100%; aspect-ratio: 16/9;
+    background: linear-gradient(145deg, #f0f0f5 0%, #e2e2ea 40%, #d8d8e0 100%);
+    border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.12), 0 8px 20px rgba(0,0,0,0.07);
+  }
+
+  .product-placeholder::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    border-radius: 24px 24px 0 0;
+  }
+
+  .placeholder-icon {
+    width: 80px; height: 80px;
+    border: 2px solid rgba(0,0,0,0.12);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(0,0,0,0.2);
+    font-size: 32px;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 120px 24px; }
+
+  .section-label {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 20px;
+  }
+
+  /* ── FEATURE SECTIONS ── */
+  #features { background: var(--white); }
+
+  .feature-block {
+    max-width: 1080px; margin: 0 auto 120px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    opacity: 0; transform: translateY(50px);
+    transition: opacity 0.9s var(--transition), transform 0.9s var(--transition);
+  }
+
+  .feature-block.visible { opacity: 1; transform: translateY(0); }
+  .feature-block:last-child { margin-bottom: 0; }
+  .feature-block.reverse { direction: rtl; }
+  .feature-block.reverse > * { direction: ltr; }
+
+  .feature-img {
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #f0f0f5 0%, #ddd 100%);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(0,0,0,0.18);
+    font-size: 28px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.09);
+  }
+
+  .feature-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(145deg, rgba(255,255,255,0.25) 0%, transparent 60%);
+  }
+
+  .feature-img.teal { background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%); }
+  .feature-img.lavender { background: linear-gradient(135deg, #ede7f6 0%, #d1c4e9 100%); }
+  .feature-img.peach { background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); }
+  .feature-img.sky { background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); }
+
+  .feature-text { padding: 20px 0; }
+
+  .feature-title {
+    font-family: var(--serif);
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--dark-gray);
+    margin-bottom: 20px;
+  }
+
+  .feature-desc {
+    font-size: 17px; font-weight: 300;
+    color: var(--mid-gray);
+    line-height: 1.65;
+    max-width: 400px;
+  }
+
+  /* ── HIGHLIGHT SECTION ── */
+  #highlight {
+    background: var(--dark-gray);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .highlight-inner {
+    position: relative;
+    min-height: 80vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 24px;
+  }
+
+  .highlight-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  }
+
+  .highlight-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,153,255,0.2) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+
+  .highlight-content { position: relative; z-index: 1; }
+
+  .highlight-label {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 24px;
+  }
+
+  .highlight-title {
+    font-family: var(--serif);
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+
+  .highlight-title em {
+    font-style: italic;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .highlight-sub {
+    font-size: 19px; font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    max-width: 500px;
+    line-height: 1.55;
+    margin: 0 auto;
+  }
+
+  .highlight-image-band {
+    width: 100%;
+    height: 340px;
+    background: linear-gradient(180deg, rgba(15,52,96,0.8) 0%, rgba(30,30,60,0.9) 100%);
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px;
+    overflow: hidden;
+    padding: 0 40px;
+    position: relative;
+  }
+
+  .highlight-image-band::before,
+  .highlight-image-band::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 120px;
+    z-index: 2;
+  }
+
+  .highlight-image-band::before { left: 0; background: linear-gradient(to right, #1a1a2e, transparent); }
+  .highlight-image-band::after { right: 0; background: linear-gradient(to left, #0f3460, transparent); }
+
+  .band-item {
+    flex-shrink: 0;
+    width: 280px; height: 200px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.2);
+    font-size: 24px;
+  }
+
+  /* ── SPECS ── */
+  #specs { background: var(--off-white); }
+
+  .specs-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 80px;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+  }
+
+  .specs-header.visible { opacity: 1; transform: translateY(0); }
+
+  .specs-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--dark-gray);
+    margin-bottom: 16px;
+  }
+
+  .specs-grid {
+    max-width: 960px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--light-gray);
+    border-radius: var(--radius);
+    overflow: hidden;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s var(--transition) 0.2s, transform 0.8s var(--transition) 0.2s;
+  }
+
+  .specs-grid.visible { opacity: 1; transform: translateY(0); }
+
+  .spec-item {
+    background: var(--white);
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+
+  .spec-item:hover { background: #fafafa; }
+
+  .spec-icon {
+    width: 40px; height: 40px;
+    background: var(--off-white);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    font-size: 18px;
+  }
+
+  .spec-label {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 8px;
+  }
+
+  .spec-value {
+    font-family: var(--serif);
+    font-size: 24px; font-weight: 400;
+    color: var(--dark-gray);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .spec-detail {
+    font-size: 13px; font-weight: 300;
+    color: var(--mid-gray);
+  }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--white); overflow: hidden; padding-bottom: 80px; }
+
+  .gallery-header {
+    text-align: center; margin-bottom: 60px;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+  }
+
+  .gallery-header.visible { opacity: 1; transform: translateY(0); }
+
+  .gallery-title {
+    font-family: var(--serif);
+    font-size: clamp(34px, 4vw, 52px); font-weight: 400;
+    letter-spacing: -0.02em; color: var(--dark-gray);
+  }
+
+  .gallery-scroll {
+    display: flex; gap: 20px;
+    padding: 0 60px 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .gallery-scroll::-webkit-scrollbar { display: none; }
+
+  .gallery-item {
+    flex-shrink: 0;
+    width: 420px; height: 300px;
+    border-radius: 18px;
+    scroll-snap-align: start;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(0,0,0,0.18);
+    font-size: 22px;
+    transition: transform 0.3s var(--transition), box-shadow 0.3s;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  }
+
+  .gallery-item:hover { transform: scale(1.02); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+  .gallery-item:nth-child(1) { background: linear-gradient(135deg, #e8eaf6, #c5cae9); }
+  .gallery-item:nth-child(2) { background: linear-gradient(135deg, #e0f7fa, #b2ebf2); }
+  .gallery-item:nth-child(3) { background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+  .gallery-item:nth-child(4) { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+  .gallery-item:nth-child(5) { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+
+  /* ── BUY ── */
+  #buy {
+    background: var(--off-white);
+    text-align: center;
+    padding: 140px 24px;
+  }
+
+  .buy-inner {
+    max-width: 540px; margin: 0 auto;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.9s var(--transition), transform 0.9s var(--transition);
+  }
+
+  .buy-inner.visible { opacity: 1; transform: translateY(0); }
+
+  .buy-eyebrow {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--mid-gray); margin-bottom: 20px;
+  }
+
+  .buy-product {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6vw, 72px); font-weight: 300;
+    letter-spacing: -0.02em; color: var(--dark-gray);
+    margin-bottom: 12px;
+  }
+
+  .buy-price {
+    font-size: 32px; font-weight: 300;
+    color: var(--dark-gray);
+    margin-bottom: 12px;
+  }
+
+  .buy-desc {
+    font-size: 15px; font-weight: 300;
+    color: var(--mid-gray); line-height: 1.6;
+    margin-bottom: 44px;
+  }
+
+  .buy-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-buy {
+    display: inline-block;
+    font-size: 17px; font-weight: 400;
+    color: var(--white);
+    background: var(--accent);
+    padding: 16px 44px;
+    border-radius: 980px;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    box-shadow: 0 4px 20px rgba(0,102,204,0.3);
+  }
+
+  .btn-buy:hover {
+    background: var(--accent-light);
+    transform: scale(1.03);
+    box-shadow: 0 8px 30px rgba(0,102,204,0.4);
+  }
+
+  .btn-learn {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 17px; font-weight: 400;
+    color: var(--accent); text-decoration: none;
+    transition: gap 0.2s;
+  }
+
+  .btn-learn:hover { gap: 10px; }
+  .btn-learn::after { content: '›'; font-size: 22px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #f5f5f7;
+    border-top: 1px solid var(--light-gray);
+    padding: 40px 24px 32px;
+  }
+
+  .footer-top {
+    max-width: 960px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--light-gray);
+  }
+
+  .footer-col h4 {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--dark-gray);
+    margin-bottom: 14px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col li { margin-bottom: 10px; }
+
+  .footer-col a {
+    font-size: 13px; font-weight: 300;
+    color: var(--mid-gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--dark-gray); }
+
+  .footer-bottom {
+    max-width: 960px; margin: 20px auto 0;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+
+  .footer-copy {
+    font-size: 12px; font-weight: 300;
+    color: var(--mid-gray);
+  }
+
+  .footer-legal {
+    display: flex; gap: 20px;
+  }
+
+  .footer-legal a {
+    font-size: 12px; font-weight: 300;
+    color: var(--mid-gray); text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-legal a:hover { color: var(--dark-gray); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes heroImg {
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+
+    .feature-block {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .feature-block.reverse { direction: ltr; }
+
+    .specs-grid { grid-template-columns: 1fr 1fr; }
+
+    .gallery-item { width: 300px; height: 220px; }
+
+    .footer-top { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    section { padding: 80px 20px; }
+    .specs-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── SVG ICONS ── */
+  .icon { display: block; }
+
+#demoNotice{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.75);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.demo-box{
+  background:#fff;
+  padding:40px;
+  border-radius:12px;
+  text-align:center;
+  max-width:400px;
+  font-family:Arial;
+}
+
+.demo-box h2{
+  margin-bottom:10px;
+}
+
+.demo-box button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  background:#4f46e5;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+  
+</style>
+</head>
+<body>
+
+<div id="demoNotice">
+  <div class="demo-box">
+    <h2>Demo Version</h2>
+    <p>This website is a preview template created for portfolio purposes.</p>
+    <p>Content, images and branding will be customized for each client.</p>
+    <button onclick="closeDemo()">Continue to Demo</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Lumina</a>
+  <ul class="nav-links">
+    <li><a href="#features">Overview</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#specs">Tech Specs</a></li>
+    <li><a href="#buy" class="nav-buy-btn">Buy</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">Introducing Lumina Pro</p>
+  <h1 class="hero-title">Lumina.</h1>
+  <p class="hero-tagline">Light reimagined. Vision redefined. A new way to see the world around you.</p>
+  <div class="hero-cta-group">
+    <a href="#buy" class="btn-primary">From $2,499</a>
+    <a href="#features" class="btn-secondary">Learn more</a>
+  </div>
+  <div class="hero-image-wrap">
+    <div class="product-placeholder">
+      <div class="placeholder-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 17v4"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+
+  <div class="feature-block">
+    <div class="feature-img teal">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1">
+        <circle cx="12" cy="12" r="9"/><path d="M12 3v9l5 3"/>
+      </svg>
+    </div>
+    <div class="feature-text">
+      <p class="section-label">Display</p>
+      <h2 class="feature-title">A canvas of infinite clarity.</h2>
+      <p class="feature-desc">The ProVision XDR display reaches 2000 nits of peak brightness, delivering colours so precise they feel tangible. Every shadow, every highlight — exactly as intended.</p>
+    </div>
+  </div>
+
+  <div class="feature-block reverse">
+    <div class="feature-img lavender">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    <div class="feature-text">
+      <p class="section-label">Performance</p>
+      <h2 class="feature-title">Speed that disappears into instinct.</h2>
+      <p class="feature-desc">The M4 Ultra chip processes a trillion operations per second, so every interaction feels instantaneous. This isn't power you see — it's power you feel.</p>
+    </div>
+  </div>
+
+  <div class="feature-block">
+    <div class="feature-img peach">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1">
+        <path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+      </svg>
+    </div>
+    <div class="feature-text">
+      <p class="section-label">Camera System</p>
+      <h2 class="feature-title">Every moment, museum-worthy.</h2>
+      <p class="feature-desc">A 200MP sensor paired with computational photography so intelligent it predicts the perfect shot before you take it. Memory deserves more than snapshots.</p>
+    </div>
+  </div>
+
+  <div class="feature-block reverse">
+    <div class="feature-img sky">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19 19 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+      </svg>
+    </div>
+    <div class="feature-text">
+      <p class="section-label">Connectivity</p>
+      <h2 class="feature-title">The world, always within reach.</h2>
+      <p class="feature-desc">Satellite connectivity, Wi-Fi 7, and 5G Ultra Wideband. Whether you're downtown or at the edge of the earth, Lumina keeps you connected.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- HIGHLIGHT -->
+<section id="highlight">
+  <div class="highlight-bg"></div>
+  <div class="highlight-glow"></div>
+  <div class="highlight-inner">
+    <div class="highlight-content">
+      <p class="highlight-label">The Experience</p>
+      <h2 class="highlight-title">Nothing else <em>comes close.</em></h2>
+      <p class="highlight-sub">Engineered for those who refuse to compromise. Built for those who see things differently.</p>
+    </div>
+  </div>
+  <div class="highlight-image-band">
+    <div class="band-item">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8">
+        <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+      </svg>
+    </div>
+    <div class="band-item">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8">
+        <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+      </svg>
+    </div>
+    <div class="band-item">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8">
+        <path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/>
+      </svg>
+    </div>
+    <div class="band-item">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+    </div>
+    <div class="band-item">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8">
+        <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section id="specs">
+  <div class="specs-header">
+    <p class="section-label">Technical Specifications</p>
+    <h2 class="specs-title">Built different, by design.</h2>
+  </div>
+  <div class="specs-grid">
+    <div class="spec-item">
+      <div class="spec-icon">⚡</div>
+      <div class="spec-label">Chip</div>
+      <div class="spec-value">M4 Ultra</div>
+      <div class="spec-detail">24-core CPU, 76-core GPU</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon">🖥</div>
+      <div class="spec-label">Display</div>
+      <div class="spec-value">6.7" XDR</div>
+      <div class="spec-detail">2796×1290 · 460 ppi</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon">📸</div>
+      <div class="spec-label">Camera</div>
+      <div class="spec-value">200 MP</div>
+      <div class="spec-detail">f/1.6 aperture, OIS</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon">🔋</div>
+      <div class="spec-label">Battery</div>
+      <div class="spec-value">48 Hours</div>
+      <div class="spec-detail">All-day adaptive performance</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon">💾</div>
+      <div class="spec-label">Storage</div>
+      <div class="spec-value">Up to 4 TB</div>
+      <div class="spec-detail">NVMe · 7.4 GB/s read</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon">📡</div>
+      <div class="spec-label">Connectivity</div>
+      <div class="spec-value">5G + Wi-Fi 7</div>
+      <div class="spec-detail">Satellite SOS, Bluetooth 5.4</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon">🛡</div>
+      <div class="spec-label">Security</div>
+      <div class="spec-value">Secure Enclave</div>
+      <div class="spec-detail">Face ID · Neural Engine</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon">🌡</div>
+      <div class="spec-label">Sensors</div>
+      <div class="spec-value">12 Sensors</div>
+      <div class="spec-detail">Barometer · Altimeter · LiDAR</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-icon">♻️</div>
+      <div class="spec-label">Material</div>
+      <div class="spec-value">Titanium</div>
+      <div class="spec-detail">100% recycled aluminium</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header">
+    <p class="section-label">Colour &amp; Finish</p>
+    <h2 class="gallery-title">Five finishes. One obsession.</h2>
+  </div>
+  <div class="gallery-scroll">
+    <div class="gallery-item">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1">
+        <circle cx="12" cy="12" r="10"/>
+      </svg>
+    </div>
+    <div class="gallery-item">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1">
+        <rect x="4" y="4" width="16" height="16" rx="3"/>
+      </svg>
+    </div>
+    <div class="gallery-item">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1">
+        <polygon points="12 2 22 20 2 20"/>
+      </svg>
+    </div>
+    <div class="gallery-item">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1">
+        <path d="M12 2L2 7l10 5 10-5z"/>
+      </svg>
+    </div>
+    <div class="gallery-item">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1">
+        <circle cx="12" cy="12" r="5"/><path d="M2 12h4M18 12h4M12 2v4M12 18v4"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- BUY -->
+<section id="buy">
+  <div class="buy-inner">
+    <p class="buy-eyebrow">Get yours today</p>
+    <h2 class="buy-product">Lumina Pro.</h2>
+    <p class="buy-price">From $2,499</p>
+    <p class="buy-desc">Available in five finishes. Includes 1 year of LuminaCare+, free engraving, and complimentary setup at any Lumina Studio worldwide.</p>
+    <div class="buy-actions">
+      <a href="#" class="btn-buy">Buy Now</a>
+      <a href="#" class="btn-learn">Compare models</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-col">
+      <h4>Lumina</h4>
+      <ul>
+        <li><a href="#">Lumina Pro</a></li>
+        <li><a href="#">Lumina Air</a></li>
+        <li><a href="#">Lumina Mini</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">LuminaCare+</a></li>
+        <li><a href="#">Cloud Storage</a></li>
+        <li><a href="#">Studios</a></li>
+        <li><a href="#">Education</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Newsroom</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Find a Studio</a></li>
+        <li><a href="#">Order Status</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">Copyright © 2026 Lumina Technologies, Inc. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Legal</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll animations via IntersectionObserver
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.feature-block, .specs-header, .specs-grid, .gallery-header, .buy-inner').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Stagger feature blocks
+  document.querySelectorAll('.feature-block').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.05}s`;
+  });
+
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.style.background = 'rgba(255,255,255,0.95)';
+    } else {
+      navbar.style.background = 'rgba(255,255,255,0.82)';
+    }
+  }, { passive: true });
+
+  // Smooth parallax on hero image
+  const heroWrap = document.querySelector('.hero-image-wrap');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      heroWrap.style.transform = `translateY(${y * 0.12}px)`;
+    }
+  }, { passive: true });
+
+  function closeDemo(){
+  document.getElementById("demoNotice").style.display = "none";
+}
+</script>
+</body>
+</html>
